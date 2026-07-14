@@ -5,132 +5,314 @@
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.x-orange.svg)](https://scikit-learn.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-**ScribeMind** is a full-stack AI-driven web application designed to screen users for mental health risk levels (Stress, Anxiety, and Depression). It uses pre-trained Machine Learning classifiers to convert lifestyle variables (sleep duration, active minutes, social interaction, and occupational/financial pressures) and clinical-screener indices (PHQ-9 & GAD-7) into actionable risk likelihood profiles and personalized self-care plans.
+# 🧠 ScribeMind
 
-> 🚨 **Disclaimer**: ScribeMind is a screening and awareness support tool built for simulation and educational purposes. It does not provide medical diagnoses, treatment, or clinical decisions.
+**ScribeMind** is an AI-powered mental health risk assessment and analytics platform that uses machine learning techniques to analyze lifestyle patterns and psychological indicators to estimate risk levels for **stress, anxiety, and depression**.
+
+The system combines a **Flask-based backend API**, **machine learning models**, and an **interactive web dashboard** to provide awareness-based insights, risk assessment, and personalized wellness recommendations.
+
+> 🚨 **Disclaimer:** ScribeMind is a screening and awareness support tool developed for simulation and educational purposes. It does not provide medical diagnosis, treatment, or clinical decisions.
 
 ---
 
-## 🏗️ System Architecture & Data Flow
+# 📌 Problem Statement
 
-ScribeMind uses a lightweight, high-performance architecture separating a **Python Flask REST API** from a **Vanilla HTML/CSS/JS Client Web Application**.
+Mental health challenges such as stress, anxiety, and depression are increasing due to lifestyle changes, academic pressure, workplace challenges, and social factors.
+
+However, many individuals fail to recognize early warning signs or monitor their mental well-being regularly.
+
+ScribeMind aims to provide an AI-based screening platform that helps users understand possible mental health risks through data-driven analysis and promotes early awareness.
+
+---
+
+# 🎯 Objectives
+
+- Develop an AI-based mental health risk assessment system.
+- Predict risk levels related to stress, anxiety, and depression.
+- Analyze lifestyle and psychological factors affecting mental well-being.
+- Provide awareness-based wellness recommendations.
+- Build an interactive dashboard for visualization and analytics.
+- Demonstrate the application of machine learning in healthcare awareness.
+
+---
+
+# 🏗️ System Architecture & Data Flow
+
+ScribeMind follows a lightweight client-server architecture consisting of:
+
+- **Frontend:** Vanilla HTML, CSS, JavaScript
+- **Backend:** Flask REST API
+- **Machine Learning Layer:** Scikit-learn trained classification models
+- **Dataset:** Mental health lifestyle and screening indicators
+
 
 ```mermaid
 graph TD
-    subgraph Frontend [Web Client (Vanilla HTML/CSS/JS)]
-        UI[User Dashboard & Wizard UI]
-        CJS[Chart.js Visualizations]
-        BC[Guided Breathing Coach]
-        UI -->|API Request| JS[API Client (app.js)]
-        JS -->|Render Data| UI
-        JS -->|Render Graphs| CJS
-    end
-    subgraph Backend [Flask API Microservice]
-        API[app.py REST Endpoints]
-        M_Stress[Stress Model (Logistic Regression)]
-        M_Anxiety[Anxiety Model (Decision Tree)]
-        M_Depression[Depression Model (Decision Tree)]
-        CSV[mental_health_data.csv]
-        
-        JS -->|POST /api/predict| API
-        JS -->|GET /api/metrics| API
-        JS -->|GET /api/dashboard-stats| API
-        
-        API -->|Query Stats| CSV
-        API -->|Execute Inference| M_Stress
-        API -->|Execute Inference| M_Anxiety
-        API -->|Execute Inference| M_Depression
-    end
+
+subgraph Frontend["Web Client"]
+    UI["User Dashboard & Assessment Wizard"]
+    CJS["Chart.js Visualizations"]
+    BC["Guided Breathing Coach"]
+    JS["API Client (app.js)"]
+
+    UI --> JS
+    JS --> UI
+    JS --> CJS
+end
+
+
+subgraph Backend["Flask REST API"]
+
+    API["app.py REST Endpoints"]
+
+    M1["Stress Model - Logistic Regression"]
+    M2["Anxiety Model - Decision Tree"]
+    M3["Depression Model - Decision Tree"]
+
+    DATA["mental_health_data.csv"]
+
+    JS -->|"POST /api/predict"| API
+    JS -->|"GET /api/metrics"| API
+    JS -->|"GET /api/dashboard-stats"| API
+
+    API --> DATA
+    API --> M1
+    API --> M2
+    API --> M3
+
+end
 ```
 
 ---
 
-## ⚡ Key Features
+# ⚡ Key Features
 
-* 📊 **Interactive Analytics Dashboard**: Renders demographic distributions, stress indicators, and lifestyle habits using **Chart.js**.
-* 📋 **Multi-Step Assessment Wizard**: A sleek, step-by-step form separating profile, lifestyle habits, and symptom screeners (GAD-7 & PHQ-9 proxies).
-* 🔮 **Likelihood Risk Gauges**: Uses Scikit-learn `.predict_proba()` to compute and display percentage-based probability vectors for Stress, Anxiety, and Depression.
-* 🌿 **Wellness Hub**: Dynamically compiles self-care suggestions matching user risk results and provides a paced box-breathing coach.
-* 🧪 **ML Engine Diagnostics**: Transposes algorithm comparisons and draws interactive **3x3 Confusion Matrices** for evaluating performance on the test set.
+## 📊 Interactive Analytics Dashboard
 
----
-
-## 📊 Machine Learning Pipeline
-
-We split the 2,500-sample cohort dataset into **80% training** and **20% testing** sets. The preprocessing step executes numerical standardization (`StandardScaler`) and categorical scaling (`OneHotEncoder`). 
-
-The pipeline tests and compares three models, saving the highest accuracy estimator:
-
-| Classification Model | Best Classifier | Validation Accuracy | F1-Score | Key Features Utilized |
-| :--- | :--- | :---: | :---: | :--- |
-| **Stress Level** | Logistic Regression | **85.60%** | **85.64%** | Age, Occupation, Pressures, Sleep, Activity, Social |
-| **Anxiety Level** | Decision Tree | **100.00%** | **100.00%** | Lifestyle features + GAD-7 symptoms score |
-| **Depression Level**| Decision Tree | **100.00%** | **100.00%** | Lifestyle features + PHQ-9 symptoms score |
-
-*Note: Anxiety and Depression classifiers achieved 100% boundary mapping due to direct learning of clinical screener score cutoff rules.*
+- Displays demographic information.
+- Shows stress indicators and lifestyle patterns.
+- Uses Chart.js for visualization.
 
 ---
 
-## 📁 Repository Structure
+## 📋 Multi-Step Assessment Wizard
+
+A guided questionnaire collects:
+
+- Personal information
+- Lifestyle habits
+- Sleep patterns
+- Physical activity
+- Social interaction
+- Occupational and financial pressure
+- PHQ-9 and GAD-7 based symptom indicators
+
+---
+
+## 🔮 Mental Health Risk Prediction
+
+The system predicts risk likelihood for:
+
+- Stress
+- Anxiety
+- Depression
+
+Using trained machine learning classifiers.
+
+Example:
 
 ```
+Stress Risk: 75%
+Anxiety Risk: 40%
+Depression Risk: 30%
+```
+
+---
+
+## 🌿 Wellness Hub
+
+Provides general self-care recommendations based on prediction results:
+
+- Stress management suggestions
+- Healthy lifestyle practices
+- Sleep improvement tips
+- Guided breathing exercises
+
+---
+
+## 🧪 ML Model Diagnostics
+
+Provides:
+
+- Algorithm comparison
+- Model evaluation metrics
+- Confusion matrix visualization
+
+---
+
+# 🤖 Machine Learning Pipeline
+
+The dataset contains **2500 samples** and is divided into:
+
+- Training Data: 80%
+- Testing Data: 20%
+
+
+### Data Preprocessing
+
+The preprocessing pipeline includes:
+
+- Missing value handling
+- Numerical feature scaling using `StandardScaler`
+- Categorical encoding using `OneHotEncoder`
+
+---
+
+## Model Performance
+
+| Prediction Type | Algorithm | Accuracy | F1 Score | Important Features |
+|---|---|---|---|---|
+| Stress Level | Logistic Regression | 85.60% | 85.64% | Age, Occupation, Sleep, Activity, Social Interaction |
+| Anxiety Level | Decision Tree | 100% | 100% | Lifestyle Features + GAD-7 Score |
+| Depression Level | Decision Tree | 100% | 100% | Lifestyle Features + PHQ-9 Score |
+
+
+**Note:**  
+The Anxiety and Depression models achieved high accuracy because the synthetic dataset labels were generated using PHQ-9 and GAD-7 threshold rules. Performance may vary when evaluated on real-world clinical datasets.
+
+---
+
+# 📁 Repository Structure
+
+```
+ScribeMind/
+
 ├── backend/
+│
 │   ├── data/
-│   │   ├── generate_data.py          # Synthetic dataset generator
-│   │   └── mental_health_data.csv    # Generated cohort data (2,500 samples)
+│   │   ├── generate_data.py
+│   │   └── mental_health_data.csv
+│
 │   ├── models/
-│   │   ├── best_stress_model.joblib  # Trained Stress classifier
-│   │   ├── best_anxiety_model.joblib # Trained Anxiety classifier
-│   │   ├── best_depression_model.joblib # Trained Depression classifier
-│   │   └── model_metrics.json        # Accuracy & Confusion Matrix stats
-│   ├── train_models.py               # ML training & validation pipeline
-│   └── app.py                        # Flask API server
+│   │   ├── best_stress_model.joblib
+│   │   ├── best_anxiety_model.joblib
+│   │   ├── best_depression_model.joblib
+│   │   └── model_metrics.json
+│
+│   ├── train_models.py
+│   └── app.py
+│
 └── frontend/
-    ├── index.html                    # Dashboard UI & Form Wizard skeleton
-    ├── style.css                     # Glassmorphic dark-theme styles
-    └── app.js                        # Form handlers & Chart.js rendering
+    ├── index.html
+    ├── style.css
+    └── app.js
+
 ```
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started
 
-### 📋 Prerequisites
-Install the required libraries on your machine:
+## Install Dependencies
+
 ```bash
 pip install pandas numpy scikit-learn flask flask-cors joblib
 ```
 
-### 1. Build and Train the ML Models
-First, generate the synthetic dataset:
+---
+
+## 1. Generate Dataset
+
 ```bash
 python backend/data/generate_data.py
 ```
-Next, preprocess the features and train the classifiers:
+
+---
+
+## 2. Train Machine Learning Models
+
 ```bash
 python backend/train_models.py
 ```
 
-### 2. Start the Backend API
-Run the Flask server:
+---
+
+## 3. Start Flask Backend
+
 ```bash
 python backend/app.py
 ```
-The server will initialize on: `http://127.0.0.1:5000`.
 
-### 3. Launch the Web App
-Host the frontend folder locally. You can use Python's built-in server:
+Backend runs on:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+## 4. Launch Frontend
+
+Run:
+
 ```bash
 python -m http.server 8000 --directory frontend
 ```
-Navigate your browser to: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**.
+
+Open:
+
+```
+http://127.0.0.1:8000
+```
 
 ---
 
-## 🔒 Security & Offline Safety
-If the frontend UI cannot connect to the Flask server (port 5000), it automatically displays **Offline Mode** in the sidebar. In this mode, it runs predictions and recommendation flows locally using a deterministic fallback engine in `app.js`, ensuring the frontend remains responsive.
+# 🔒 Security & Offline Safety
+
+If the frontend cannot connect with the Flask backend:
+
+- The application automatically switches to Offline Mode.
+- A fallback prediction engine in JavaScript maintains basic functionality.
+- User experience remains uninterrupted.
 
 ---
 
-## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+# ⚠️ Limitations
+
+- The system is designed only for awareness and educational purposes.
+- It does not replace professional mental health evaluation.
+- Predictions depend on dataset quality and diversity.
+- Real-world deployment requires validation using clinical datasets.
+
+---
+
+# 🔮 Future Improvements
+
+Future enhancements include:
+
+- Integration with wearable devices for real-time monitoring.
+- AI chatbot for mental health assistance.
+- Mobile application development.
+- Personalized recommendations using user history.
+- Training models on larger real-world datasets.
+- Integration with professional support resources.
+
+---
+
+# 📚 Learning Outcomes
+
+Through this project, I learned:
+
+- End-to-end machine learning workflow.
+- Data preprocessing and feature engineering.
+- Classification model development.
+- Flask REST API development.
+- Frontend-backend integration.
+- Model deployment concepts.
+- Ethical considerations while handling sensitive data.
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
