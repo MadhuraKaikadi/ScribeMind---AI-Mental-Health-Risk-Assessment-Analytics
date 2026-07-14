@@ -1,0 +1,239 @@
+{
+    "stress": {
+        "algorithms": {
+            "Random_Forest": {
+                "accuracy": 0.826,
+                "precision": 0.8301141633453977,
+                "recall": 0.826,
+                "f1": 0.827531692253048,
+                "confusion_matrix": [
+                    [
+                        148,
+                        0,
+                        22
+                    ],
+                    [
+                        0,
+                        139,
+                        26
+                    ],
+                    [
+                        11,
+                        28,
+                        126
+                    ]
+                ]
+            },
+            "Logistic_Regression": {
+                "accuracy": 0.856,
+                "precision": 0.8584530290222598,
+                "recall": 0.856,
+                "f1": 0.8563750867085749,
+                "confusion_matrix": [
+                    [
+                        145,
+                        0,
+                        25
+                    ],
+                    [
+                        0,
+                        152,
+                        13
+                    ],
+                    [
+                        11,
+                        23,
+                        131
+                    ]
+                ]
+            },
+            "Decision_Tree": {
+                "accuracy": 0.806,
+                "precision": 0.8097276473261626,
+                "recall": 0.806,
+                "f1": 0.8074388702321578,
+                "confusion_matrix": [
+                    [
+                        143,
+                        0,
+                        27
+                    ],
+                    [
+                        1,
+                        138,
+                        26
+                    ],
+                    [
+                        17,
+                        26,
+                        122
+                    ]
+                ]
+            }
+        },
+        "classes": [
+            "High",
+            "Low",
+            "Medium"
+        ],
+        "best_algorithm": "Logistic_Regression"
+    },
+    "anxiety": {
+        "algorithms": {
+            "Random_Forest": {
+                "accuracy": 0.996,
+                "precision": 0.9960222841225627,
+                "recall": 0.996,
+                "f1": 0.995938919925512,
+                "confusion_matrix": [
+                    [
+                        112,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        29,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        357
+                    ]
+                ]
+            },
+            "Logistic_Regression": {
+                "accuracy": 0.996,
+                "precision": 0.9960222841225627,
+                "recall": 0.996,
+                "f1": 0.995938919925512,
+                "confusion_matrix": [
+                    [
+                        112,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        29,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        357
+                    ]
+                ]
+            },
+            "Decision_Tree": {
+                "accuracy": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "confusion_matrix": [
+                    [
+                        112,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        31,
+                        0
+                    ],
+                    [
+                        0,
+                        0,
+                        357
+                    ]
+                ]
+            }
+        },
+        "classes": [
+            "High",
+            "Low",
+            "Medium"
+        ],
+        "best_algorithm": "Decision_Tree"
+    },
+    "depression": {
+        "algorithms": {
+            "Random_Forest": {
+                "accuracy": 0.996,
+                "precision": 0.996025078369906,
+                "recall": 0.996,
+                "f1": 0.9958812893081761,
+                "confusion_matrix": [
+                    [
+                        166,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        15,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        317
+                    ]
+                ]
+            },
+            "Logistic_Regression": {
+                "accuracy": 0.996,
+                "precision": 0.996025078369906,
+                "recall": 0.996,
+                "f1": 0.9958812893081761,
+                "confusion_matrix": [
+                    [
+                        166,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        15,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        317
+                    ]
+                ]
+            },
+            "Decision_Tree": {
+                "accuracy": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "confusion_matrix": [
+                    [
+                        166,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        17,
+                        0
+                    ],
+                    [
+                        0,
+                        0,
+                        317
+                    ]
+                ]
+            }
+        },
+        "classes": [
+            "High",
+            "Low",
+            "Medium"
+        ],
+        "best_algorithm": "Decision_Tree"
+    }
+}

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScribeMind - Mental Health AI Risk Assessment & Insights</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+                <span class="brand-name">ScribeMind</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="dashboard-view" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-target="assessment-view" id="nav-assessment">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>AI Risk Predictor</span>
+                </a>
+                <a href="#" class="menu-item" data-target="wellness-view" id="nav-wellness">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>Wellness Hub</span>
+                </a>
+                <a href="#" class="menu-item" data-target="model-view" id="nav-model">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Model Analytics</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="api-status-text">Backend Status: Connecting...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title-area">
+                    <h1 id="page-title">Analytics Dashboard</h1>
+                    <p id="page-subtitle" class="text-secondary">Real-time lifestyle factors and risk group prevalence</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-badge">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="current-date">July 14, 2026</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Disclaimers / Warning Banner -->
+            <div class="warning-banner" id="safety-disclaimer">
+                <div class="warning-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                <div class="warning-content">
+                    <strong>Educational Screener Warning:</strong> This is a mental health risk prediction simulation tool based on lifestyle and clinical screener proxies. It does not provide medical diagnoses, treatment, or clinical decisions. If you are experiencing distress, please consult a qualified healthcare professional or visit our Wellness Hub for crisis support hotlines.
+                </div>
+                <button class="close-warning" onclick="document.getElementById('safety-disclaimer').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- VIEW 1: DASHBOARD VIEW -->
+            <section id="dashboard-view" class="content-view active-view">
+                <!-- Summary Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Dataset Records</span>
+                            <h3 class="metric-value" id="stat-total-records">-</h3>
+                            <span class="metric-delta positive"><i class="fa-solid fa-arrow-up"></i> ML Training Baseline</span>
+                        </div>
+                        <div class="metric-icon-wrapper blue"><i class="fa-solid fa-database"></i></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Avg Sleep Quality</span>
+                            <h3 class="metric-value" id="stat-avg-sleep">-</h3>
+                            <span class="metric-subtext">Scale out of 10</span>
+                        </div>
+                        <div class="metric-icon-wrapper purple"><i class="fa-solid fa-moon"></i></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <span class="metric-label">High Stress Prevalence</span>
+                            <h3 class="metric-value" id="stat-stress-prev">-</h3>
+                            <span class="metric-subtext">Of simulated cohort</span>
+                        </div>
+                        <div class="metric-icon-wrapper orange"><i class="fa-solid fa-temperature-high"></i></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Avg Study/Work Pressure</span>
+                            <h3 class="metric-value" id="stat-pressure-avg">-</h3>
+                            <span class="metric-subtext">Scale out of 10</span>
+                        </div>
+                        <div class="metric-icon-wrapper green"><i class="fa-solid fa-laptop-code"></i></div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <!-- Column 1: Sleep vs Stress -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Sleep Quality vs Stress Risk</h3>
+                            <p class="chart-description">Correlation of nightly sleep rating across different stress levels</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="sleepStressChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Column 2: Work Pressure vs Stress -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Work/Study Pressure vs Stress Risk</h3>
+                            <p class="chart-description">Mean pressure levels for Low, Med, High Stress classifications</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="pressureStressChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Column 3: Prevalence Distributions -->
+                    <div class="chart-card span-2">
+                        <div class="chart-header">
+                            <h3>Anxiety & Depression Risk Distribution</h3>
+                            <p class="chart-description">Relative percentages of screening cohorts in risk brackets</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="riskDistributionChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Column 4: Activity vs Mood -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Activity Group vs Depressive Score</h3>
+                            <p class="chart-description">Average PHQ-9 index across physical exercise levels</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="activityDepressionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: AI RISK PREDICTOR (ASSESSMENT WIZARD) -->
+            <section id="assessment-view" class="content-view">
+                <div class="assessment-container">
+                    <!-- Wizard Header -->
+                    <div class="wizard-header">
+                        <div class="wizard-steps-indicator">
+                            <div class="step-indicator-item active" data-step="1">
+                                <span class="step-num">1</span>
+                                <span class="step-title">Profile</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-indicator-item" data-step="2">
+                                <span class="step-num">2</span>
+                                <span class="step-title">Lifestyle</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-indicator-item" data-step="3">
+                                <span class="step-num">3</span>
+                                <span class="step-title">PHQ-9</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-indicator-item" data-step="4">
+                                <span class="step-num">4</span>
+                                <span class="step-title">GAD-7</span>
+                            </div>
+                        </div>
+                        <div class="wizard-progress-bar-container">
+                            <div class="wizard-progress-bar" id="wizard-progress" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Form Content -->
+                    <form id="assessment-form" class="wizard-form">
+                        <!-- Step 1: Profile & Demographics -->
+                        <div class="wizard-step active" id="step-1">
+                            <h2 class="step-section-title">Step 1: Demographic & Professional Profile</h2>
+                            <p class="step-section-desc">We use these variables to contextualize occupational stressors and age group distributions.</p>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="input-age">Age</label>
+                                    <input type="number" id="input-age" name="Age" min="18" max="100" value="26" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-gender">Gender Identity</label>
+                                    <select id="input-gender" name="Gender" required>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Non-binary">Non-binary</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-occupation">Primary Occupation</label>
+                                    <select id="input-occupation" name="Occupation" required>
+                                        <option value="Software Engineer">Software Engineer</option>
+                                        <option value="Student">Student</option>
+                                        <option value="Healthcare Worker">Healthcare Worker</option>
+                                        <option value="Educator">Educator</option>
+                                        <option value="Corporate Manager">Corporate Manager</option>
+                                        <option value="Unemployed">Unemployed</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-family-history">Family History of Mental Illness?</label>
+                                    <select id="input-family-history" name="Family_History" required>
+                                        <option value="No">No / Unsure</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-work-pressure">Academic/Work Pressure (1 - 10)</label>
+                                    <div class="slider-wrapper">
+                                        <input type="range" id="input-work-pressure" name="Work_Study_Pressure" min="1" max="10" value="6" class="form-range">
+                                        <span class="range-value" id="val-work-pressure">6</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-financial-stress">Financial Stress Level (1 - 10)</label>
+                                    <div class="slider-wrapper">
+                                        <input type="range" id="input-financial-stress" name="Financial_Stress" min="1" max="10" value="5" class="form-range">
+                                        <span class="range-value" id="val-financial-stress">5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Lifestyle Habits -->
+                        <div class="wizard-step" id="step-2">
+                            <h2 class="step-section-title">Step 2: Lifestyle & Daily Habits</h2>
+                            <p class="step-section-desc">Sleep quality, activity levels, and social dynamics significantly impact mental resilience.</p>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="input-sleep-duration">Average Sleep Duration (Hours/Night)</label>
+                                    <input type="number" id="input-sleep-duration" name="Sleep_Duration" min="3" max="12" step="0.5" value="6.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-sleep-quality">Sleep Quality (1 - 10)</label>
+                                    <div class="slider-wrapper">
+                                        <input type="range" id="input-sleep-quality" name="Sleep_Quality" min="1" max="10" value="6" class="form-range">
+                                        <span class="range-value" id="val-sleep-quality">6</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-activity">Physical Activity (Minutes/Day)</label>
+                                    <input type="number" id="input-activity" name="Physical_Activity" min="0" max="300" value="30" required>
+                                    <span class="input-subtext">Includes gym, walking, cycling, yoga, sports.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-social">Social Interaction Level</label>
+                                    <select id="input-social" name="Social_Interaction" required>
+                                        <option value="Medium">Medium (Consistent group of friends/colleagues)</option>
+                                        <option value="Low">Low (Infrequent or isolated contacts)</option>
+                                        <option value="High">High (Very frequent connections, community activities)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: PHQ-9 (Depression Screener Proxy) -->
+                        <div class="wizard-step" id="step-3">
+                            <h2 class="step-section-title">Step 3: Depressive Mood Index (PHQ-9 Proxy)</h2>
+                            <p class="step-section-desc">Over the last 2 weeks, how often have you been bothered by the following problems?</p>
+                            
+                            <div class="screener-questions">
+                                <div class="screener-row">
+                                    <span class="q-text">1. Little interest or pleasure in doing things</span>
+                                    <div class="rating-buttons" data-qindex="0">
+                                        <label class="rating-btn"><input type="radio" name="phq_0" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_0" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_0" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_0" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">2. Feeling down, depressed, or hopeless</span>
+                                    <div class="rating-buttons" data-qindex="1">
+                                        <label class="rating-btn"><input type="radio" name="phq_1" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_1" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_1" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_1" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">3. Trouble falling/staying asleep, or sleeping too much</span>
+                                    <div class="rating-buttons" data-qindex="2">
+                                        <label class="rating-btn"><input type="radio" name="phq_2" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_2" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_2" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_2" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">4. Feeling tired or having little energy</span>
+                                    <div class="rating-buttons" data-qindex="3">
+                                        <label class="rating-btn"><input type="radio" name="phq_3" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_3" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_3" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_3" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">5. Poor appetite or overeating</span>
+                                    <div class="rating-buttons" data-qindex="4">
+                                        <label class="rating-btn"><input type="radio" name="phq_4" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_4" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_4" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_4" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">6. Feeling bad about yourself - or that you are a failure</span>
+                                    <div class="rating-buttons" data-qindex="5">
+                                        <label class="rating-btn"><input type="radio" name="phq_5" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_5" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_5" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_5" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">7. Trouble concentrating on things, like reading or watching TV</span>
+                                    <div class="rating-buttons" data-qindex="6">
+                                        <label class="rating-btn"><input type="radio" name="phq_6" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_6" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_6" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_6" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">8. Moving or speaking slowly, or being hyperactive/fidgety</span>
+                                    <div class="rating-buttons" data-qindex="7">
+                                        <label class="rating-btn"><input type="radio" name="phq_7" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_7" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_7" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_7" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">9. Thoughts that you would be better off dead or of hurting yourself</span>
+                                    <div class="rating-buttons" data-qindex="8">
+                                        <label class="rating-btn"><input type="radio" name="phq_8" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_8" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_8" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="phq_8" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: GAD-7 (Anxiety Screener Proxy) -->
+                        <div class="wizard-step" id="step-4">
+                            <h2 class="step-section-title">Step 4: Anxiety Tension Index (GAD-7 Proxy)</h2>
+                            <p class="step-section-desc">Over the last 2 weeks, how often have you been bothered by the following problems?</p>
+                            
+                            <div class="screener-questions">
+                                <div class="screener-row">
+                                    <span class="q-text">1. Feeling nervous, anxious, or on edge</span>
+                                    <div class="rating-buttons" data-qindex="0">
+                                        <label class="rating-btn"><input type="radio" name="gad_0" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_0" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_0" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_0" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">2. Not being able to stop or control worrying</span>
+                                    <div class="rating-buttons" data-qindex="1">
+                                        <label class="rating-btn"><input type="radio" name="gad_1" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_1" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_1" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_1" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">3. Worrying too much about different things</span>
+                                    <div class="rating-buttons" data-qindex="2">
+                                        <label class="rating-btn"><input type="radio" name="gad_2" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_2" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_2" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_2" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">4. Trouble relaxing</span>
+                                    <div class="rating-buttons" data-qindex="3">
+                                        <label class="rating-btn"><input type="radio" name="gad_3" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_3" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_3" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_3" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">5. Being so restless that it is hard to sit still</span>
+                                    <div class="rating-buttons" data-qindex="4">
+                                        <label class="rating-btn"><input type="radio" name="gad_4" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_4" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_4" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_4" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">6. Becoming easily annoyed or irritable</span>
+                                    <div class="rating-buttons" data-qindex="5">
+                                        <label class="rating-btn"><input type="radio" name="gad_5" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_5" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_5" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_5" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                                <div class="screener-row">
+                                    <span class="q-text">7. Feeling afraid as if something awful might happen</span>
+                                    <div class="rating-buttons" data-qindex="6">
+                                        <label class="rating-btn"><input type="radio" name="gad_6" value="0" checked><span>Not at all</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_6" value="1"><span>Several days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_6" value="2"><span>Half the days</span></label>
+                                        <label class="rating-btn"><input type="radio" name="gad_6" value="3"><span>Nearly every day</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Wizard Navigation Actions -->
+                    <div class="wizard-actions">
+                        <button type="button" id="btn-back" class="btn btn-secondary" disabled>
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" id="btn-next" class="btn btn-primary">
+                            Next <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Predictions Loader -->
+                    <div class="wizard-loader" id="wizard-loader" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Processing lifestyle factors and analyzing screener inputs...</p>
+                    </div>
+
+                    <!-- Predictions Result Report (Initially Hidden) -->
+                    <div class="results-container" id="results-area" style="display: none;">
+                        <div class="result-header">
+                            <div class="result-badge"><i class="fa-solid fa-robot"></i> AI Prediction Completed</div>
+                            <h2>Your Psychological Risk Profile</h2>
+                            <p>Here is the predictive risk level calculated by our machine learning models.</p>
+                        </div>
+                        
+                        <!-- Prediction Risk Grids -->
+                        <div class="results-grid">
+                            <!-- Stress Risk Card -->
+                            <div class="risk-card" id="card-stress">
+                                <div class="card-title">Stress Level</div>
+                                <div class="risk-value" id="val-stress-level">-</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="pb-stress" style="width: 0%"></div>
+                                </div>
+                                <div class="risk-probs" id="prob-stress-breakdown">-</div>
+                            </div>
+                            <!-- Anxiety Risk Card -->
+                            <div class="risk-card" id="card-anxiety">
+                                <div class="card-title">Anxiety Level (GAD-7)</div>
+                                <div class="risk-value" id="val-anxiety-level">-</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="pb-anxiety" style="width: 0%"></div>
+                                </div>
+                                <div class="risk-probs" id="prob-anxiety-breakdown">-</div>
+                            </div>
+                            <!-- Depression Risk Card -->
+                            <div class="risk-card" id="card-depression">
+                                <div class="card-title">Depression Level (PHQ-9)</div>
+                                <div class="risk-value" id="val-depression-level">-</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="pb-depression" style="width: 0%"></div>
+                                </div>
+                                <div class="risk-probs" id="prob-depression-breakdown">-</div>
+                            </div>
+                        </div>
+
+                        <!-- Score overview details -->
+                        <div class="scores-panel">
+                            <div class="score-pill">
+                                <span>PHQ-9 Raw Score:</span>
+                                <strong id="score-phq9-val">0 / 27</strong>
+                            </div>
+                            <div class="score-pill">
+                                <span>GAD-7 Raw Score:</span>
+                                <strong id="score-gad7-val">0 / 21</strong>
+                            </div>
+                        </div>
+
+                        <!-- Bottom action -->
+                        <div class="result-actions">
+                            <button class="btn btn-outline" id="btn-retake">
+                                <i class="fa-solid fa-rotate-left"></i> Retake Assessment
+                            </button>
+                            <button class="btn btn-primary" id="btn-view-recs">
+                                <i class="fa-solid fa-heart-pulse"></i> Open Personal Self-Care Plan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: WELLNESS HUB -->
+            <section id="wellness-view" class="content-view">
+                <div class="wellness-grid">
+                    <!-- Column 1: Self-Care Suggestions -->
+                    <div class="wellness-panel recommendations-panel">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-list-check"></i>
+                            <h2>Personalized Self-Care Plan</h2>
+                        </div>
+                        <p class="panel-desc">Dynamic actions compiled from your assessment outcomes.</p>
+                        
+                        <div class="recommendations-list" id="recommendations-list">
+                            <div class="empty-recs-state">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <p>Please take the <strong>AI Risk Assessment</strong> screener first to generate personalized self-care recommendations based on your profile.</p>
+                                <button class="btn btn-secondary" onclick="document.getElementById('nav-assessment').click()">Go to Screener</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Exercises & Support Contacts -->
+                    <div class="wellness-aside">
+                        <!-- Breathing Coach -->
+                        <div class="wellness-card breathing-card">
+                            <div class="card-header">
+                                <h3>Guided Breathing Coach</h3>
+                                <p>Settle your nervous system with a calming respiration cycle.</p>
+                            </div>
+                            <div class="breathing-area">
+                                <div class="breathing-circle-outer">
+                                    <div class="breathing-circle-inner" id="breathing-circle"></div>
+                                    <div class="breathing-text" id="breathing-instruction">Inhale</div>
+                                </div>
+                            </div>
+                            <div class="breathing-controls">
+                                <button class="btn btn-outline-light" id="btn-breathing-toggle">
+                                    <i class="fa-solid fa-play"></i> Start Guided Breathing
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contacts -->
+                        <div class="wellness-card helpline-card">
+                            <div class="card-header">
+                                <h3 class="crisis-title"><i class="fa-solid fa-phone-volume"></i> Emergency Resources</h3>
+                                <p>Immediate support lines are available 24/7 if you are in distress.</p>
+                            </div>
+                            <div class="helpline-list">
+                                <div class="helpline-item">
+                                    <strong>Crisis Lifeline (National)</strong>
+                                    <span>Dial: 988 (US)</span>
+                                </div>
+                                <div class="helpline-item">
+                                    <strong>The Trevor Project (LGBTQ+)</strong>
+                                    <span>Dial: 1-866-488-7386</span>
+                                </div>
+                                <div class="helpline-item">
+                                    <strong>Crisis Text Line</strong>
+                                    <span>Text HOME to 741741</span>
+                                </div>
+                                <div class="helpline-item">
+                                    <strong>International Helpline Registry</strong>
+                                    <a href="https://findahelpline.com" target="_blank">findahelpline.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: MODEL INSIGHTS -->
+            <section id="model-view" class="content-view">
+                <div class="model-insights-grid">
+                    <!-- ML Model Description and Metrics -->
+                    <div class="insights-card span-3">
+                        <div class="card-header">
+                            <h2>ML Performance & Evaluation</h2>
+                            <p>Comparison of classification models trained on the simulated user cohort dataset.</p>
+                        </div>
+                        
+                        <div class="algo-selection">
+                            <label for="select-metric-target">Target Classification Model:</label>
+                            <select id="select-metric-target">
+                                <option value="stress">Stress Level Model</option>
+                                <option value="anxiety">Anxiety Level Model (GAD-7 Proxy)</option>
+                                <option value="depression">Depression Level Model (PHQ-9 Proxy)</option>
+                            </select>
+                        </div>
+
+                        <!-- Accuracy comparison list -->
+                        <div class="model-comparisons-container">
+                            <div class="bar-chart-card">
+                                <h3>Algorithm Testing Accuracy Comparison</h3>
+                                <div class="algo-bars" id="algo-bars-container">
+                                    <!-- Dynamic bars populated by app.js -->
+                                </div>
+                            </div>
+                            
+                            <div class="metric-report-card">
+                                <h3>Classification Report Details</h3>
+                                <p>Weighted performance metrics for the selected model pipeline:</p>
+                                <div class="metrics-scores-row">
+                                    <div class="metric-score-item">
+                                        <div class="ms-value" id="md-accuracy">-</div>
+                                        <div class="ms-label">Accuracy</div>
+                                    </div>
+                                    <div class="metric-score-item">
+                                        <div class="ms-value" id="md-precision">-</div>
+                                        <div class="ms-label">Precision</div>
+                                    </div>
+                                    <div class="metric-score-item">
+                                        <div class="ms-value" id="md-recall">-</div>
+                                        <div class="ms-label">Recall</div>
+                                    </div>
+                                    <div class="metric-score-item">
+                                        <div class="ms-value" id="md-f1">-</div>
+                                        <div class="ms-label">F1-Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confusion Matrix Card -->
+                    <div class="insights-card">
+                        <div class="card-header">
+                            <h3>Confusion Matrix</h3>
+                            <p>Validating actual vs. predicted labels for the active algorithm model.</p>
+                        </div>
+                        
+                        <div class="confusion-matrix-wrapper">
+                            <div class="matrix-grid-container" id="confusion-matrix-grid">
+                                <!-- Dynamic grid of 3x3 confusion matrix -->
+                            </div>
+                        </div>
+                        <div class="matrix-legend">
+                            <p><span class="legend-color-box"></span> Values represent test set samples classified correctly vs misclassified.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature Importances Information -->
+                    <div class="insights-card span-4">
+                        <div class="card-header">
+                            <h2>ML Modeling Methodology</h2>
+                            <p>Explanation of pipeline layers, algorithms, and training parameters.</p>
+                        </div>
+                        <div class="methodology-content">
+                            <div class="methodology-step">
+                                <h4>1. Preprocessing Layer</h4>
+                                <p>Categorical fields are encoded using <code>OneHotEncoder</code> (with unknown category safety handles). Numeric inputs are scaled using <code>StandardScaler</code> to center values to zero-mean and unit-variance. This is crucial for linear estimators like Logistic Regression.</p>
+                            </div>
+                            <div class="methodology-step">
+                                <h4>2. Predictive Targets</h4>
+                                <p>We train three specialized models: <strong>Stress</strong> predicts general stress categories utilizing only lifestyle/demographic pressure variables. <strong>Anxiety</strong> and <strong>Depression</strong> append clinical score proxies (GAD-7 and PHQ-9 respectively) to the feature matrices, resulting in extremely distinct and high-accuracy risk classifiers.</p>
+                            </div>
+                            <div class="methodology-step">
+                                <h4>3. Multi-Algorithm Pipeline</h4>
+                                <p>We split the generated dataset into 80% train and 20% validation sets. We run parallel pipelines using <code>RandomForestClassifier</code>, <code>LogisticRegression</code>, and <code>DecisionTreeClassifier</code>, serialization-saving the highest accuracy pipeline per target class.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
